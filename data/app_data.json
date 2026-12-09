@@ -1,0 +1,60 @@
+{
+    "vehicles": [
+        {
+            "type": "ElectricVehicle",
+            "license_plate": "DB 1001 EV",
+            "brand": "Tesla",
+            "model": "Model S",
+            "daily_rate": 2500000.0,
+            "mileage": 0.0,
+            "battery_capacity_kwh": 100.0
+        },
+        {
+            "type": "ElectricVehicle",
+            "license_plate": "DB 1002 EV",
+            "brand": "BMW",
+            "model": "i7",
+            "daily_rate": 3000000.0,
+            "mileage": 0.0,
+            "battery_capacity_kwh": 100.0
+        },
+        {
+            "type": "FuelVehicle",
+            "license_plate": "DB 2001 LX",
+            "brand": "Toyota",
+            "model": "Alphard",
+            "daily_rate": 2000000.0,
+            "mileage": 0.0,
+            "engine_cc": 2496,
+            "km_per_liter": 10.0
+        },
+        {
+            "type": "FuelVehicle",
+            "license_plate": "DB 2002 LX",
+            "brand": "Mercedes-Benz",
+            "model": "S-Class",
+            "daily_rate": 3500000.0,
+            "mileage": 0.0,
+            "engine_cc": 2999,
+            "km_per_liter": 9.0
+        }
+    ],
+    "customers": [
+        {
+            "customer_id": "CUST-01",
+            "name": "Andi Pratama",
+            "phone": "081234567890",
+            "address": "Manado",
+            "deposit_balance": 1500000.0
+        }
+    ],
+    "drivers": [
+        {
+            "driver_id": "DRV-01",
+            "name": "Budi Santoso",
+            "license_number": "SIM-A-998877",
+            "phone": "085211223344"
+        }
+    ],
+    "bookings": []
+}
