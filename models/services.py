@@ -1,4 +1,3 @@
-
 from base import Vehicle
 from domain import Customer, Driver, RentalBooking
 
@@ -188,70 +187,3 @@ class RentalService:
             )
 
         return self.bookings[booking_id].calculate_total()
-
-    def remove_vehicle(self, license_plate: str) -> Vehicle:
-        license_plate = self._validate_license_plate(license_plate)
-
-        if license_plate not in self.vehicles:
-            raise KeyError(
-                f"Kendaraan dengan plat {license_plate} tidak ditemukan."
-            )
-
-        vehicle = self.vehicles[license_plate]
-
-        for booking in self.bookings.values():
-            if booking.vehicle is vehicle:
-                raise ValueError(
-                    f"Kendaraan {license_plate} masih memiliki booking. "
-                    "Batalkan booking terlebih dahulu."
-                )
-
-        return self.vehicles.pop(license_plate)
-
-    def remove_customer(self, customer_id: str) -> Customer:
-        customer_id = self._validate_identifier(
-            customer_id, "ID Customer"
-        )
-
-        if customer_id not in self.customers:
-            raise KeyError(
-                f"Customer dengan ID {customer_id} tidak ditemukan."
-            )
-
-        customer = self.customers[customer_id]
-
-        for booking in self.bookings.values():
-            if booking.customer is customer:
-                raise ValueError(
-                    f"Customer {customer_id} masih memiliki booking. "
-                    "Batalkan booking terlebih dahulu."
-                )
-
-        return self.customers.pop(customer_id)
-
-    def remove_driver(self, driver_id: str) -> Driver:
-        driver_id = self._validate_identifier(
-            driver_id, "ID Driver"
-        )
-
-        if driver_id not in self.drivers:
-            raise KeyError(
-                f"Driver dengan ID {driver_id} tidak ditemukan."
-            )
-
-        driver = self.drivers[driver_id]
-
-        for booking in self.bookings.values():
-            if booking.driver is driver:
-                raise ValueError(
-                    f"Driver {driver_id} masih memiliki booking. "
-                    "Batalkan booking terlebih dahulu."
-                )
-
-        return self.drivers.pop(driver_id)
-
-    def list_customers(self) -> list[Customer]:
-        return list(self.customers.values())
-    
-    def list_drivers(self) -> list[Driver]:
-        return list(self.drivers.values())
