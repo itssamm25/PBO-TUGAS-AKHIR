@@ -1,1 +1,1 @@
-"""Folder exceptions"""
+"""Package exceptions untuk sistem rental kendaraan."""

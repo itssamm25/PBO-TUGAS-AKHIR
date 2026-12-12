@@ -1,1 +1,1 @@
-"""Folder data"""
+"""Package data untuk sistem rental kendaraan."""

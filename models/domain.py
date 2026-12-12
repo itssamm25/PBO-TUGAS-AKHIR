@@ -1,4 +1,6 @@
-from base import Vehicle
+from models.base import Vehicle
+
+
 class Customer:
     """Class untuk menyimpan data pelanggan rental mobil."""
 

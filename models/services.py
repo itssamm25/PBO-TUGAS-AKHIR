@@ -1,5 +1,5 @@
-from base import Vehicle
-from domain import Customer, Driver, RentalBooking
+from models.base import Vehicle
+from models.domain import Customer, Driver, RentalBooking
 
 
 class RentalService:

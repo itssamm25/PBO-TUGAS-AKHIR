@@ -1,1 +1,1 @@
-"""Folder storage"""
+"""Package storage untuk sistem rental kendaraan."""
