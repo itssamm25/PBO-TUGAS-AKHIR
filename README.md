@@ -10,12 +10,19 @@ Membutuhkan Python 3.12.
     3. Dennise Sumenda (250211060021)
     4. Joseph Jevon Tulungen (250211060063)
 
-## Struktur (bagian Anggota 1)
-
+## Struktur Pembagian Jobdesk Anggota:
+    1. Samuel Pangau (Anggota 1)
     models/__init__.py   penanda package
     models/base.py       Vehicle, ElectricVehicle, FuelVehicle
     coba.py              file tes
 
-## Menjalankan tes
+    2. Made Kirana Dwi Arsita (Anggota 2)
+    models/domain.py     Customer, Driver, Rental Booking
 
-    python coba.py
+    3. Dennise Sumenda (Anggota 3)
+    models/services.py   fitur-fitur seperti menambahkan booking, list customer, list vehicle, dll
+
+    4. Joseph Jevon Tulungen (Anggota 4)
+    exceptions/custom_exceptions    hierarki kelas custom exception (RentalSystemError, dll.)
+    storage/persistence.py          penyimpanan dan pemuatan data JSON
+    main.py                         antarmuka menu utama dan penanganan eksepsi
