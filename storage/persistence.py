@@ -6,7 +6,7 @@ from typing import Any
 
 from exceptions.custom_exceptions import StorageError
 from models.base import ElectricVehicle, FuelVehicle, Vehicle
-from models.domain import Customer, Driver, RentalBooking
+from models.domain import Customer, Driver
 from models.services import RentalService
 
 
@@ -33,7 +33,7 @@ class JsonStorageManager:
                         "address": c.address,
                         "deposit_balance": c.deposit_balance,
                     }
-                    for c in service.customers.values()
+                    for c in service.list_customers()
                 ],
                 "drivers": [
                     {
@@ -42,7 +42,7 @@ class JsonStorageManager:
                         "license_number": d.license_number,
                         "phone": d.phone,
                     }
-                    for d in service.drivers.values()
+                    for d in service.list_drivers()
                 ],
                 "bookings": [
                     {
@@ -76,7 +76,6 @@ class JsonStorageManager:
             with self.file_path.open("r", encoding="utf-8") as file:
                 payload = json.load(file)
 
-            # Bersihkan state saat ini sebelum memuat ulang
             service.vehicles.clear()
             service.customers.clear()
             service.drivers.clear()
@@ -122,7 +121,13 @@ class JsonStorageManager:
 
             return True
 
-        except (OSError, json.JSONDecodeError, KeyError, ValueError, TypeError) as err:
+        except (
+            OSError,
+            json.JSONDecodeError,
+            KeyError,
+            ValueError,
+            TypeError,
+        ) as err:
             raise StorageError(
                 f"Gagal memuat data dari '{self.file_path}': {err}"
             ) from err

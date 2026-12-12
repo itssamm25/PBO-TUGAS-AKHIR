@@ -21,5 +21,9 @@ class VehicleUnavailableError(RentalSystemError):
     """Dipicu ketika kendaraan yang dipilih sedang dalam status disewa."""
 
 
+class EntityInUseError(RentalSystemError):
+    """Dipicu ketika kendaraan, customer, atau driver yang akan dihapus masih memiliki booking aktif."""
+
+
 class StorageError(RentalSystemError):
     """Dipicu ketika terjadi kegagalan saat membaca atau menyimpan berkas JSON."""
